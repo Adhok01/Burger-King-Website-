@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Burger King Clone</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- React -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+
+</head>
+
+<body class="bg-black text-white">
+    <div id="root"></div>
+
+    <script>
+        const { motion } = window['framer-motion'];
+
+        function App() {
+            return (
+                React.createElement("div", null,
+
+                    // 🔥 NAVBAR
+                    React.createElement("nav", { className: "flex justify-between p-5 bg-red-600" },
+                        React.createElement("h1", { className: "text-xl font-bold" }, "Burger King"),
+                        React.createElement("button", { className: "bg-yellow-400 text-black px-4 py-2 rounded" }, "Order Now")
+                    ),
+
+                    // 🔥 HERO SECTION
+                    React.createElement("div", { className: "text-center py-20" },
+                        React.createElement(motion.h1, {
+                            className: "text-5xl font-bold",
+                            initial: { opacity: 0, y: -50 },
+                            animate: { opacity: 1, y: 0 }
+                        }, "Flame-Grilled Perfection 🔥"),
+
+                        React.createElement("p", { className: "mt-4 text-lg" }, "Delicious burgers delivered fast"),
+
+                        React.createElement("div", { className: "mt-6 flex justify-center gap-4" },
+                            React.createElement("button", { className: "bg-red-600 px-6 py-3 rounded" }, "Order Now"),
+                            React.createElement("button", { className: "bg-gray-700 px-6 py-3 rounded" }, "View Menu")
+                        )
+                    ),
+
+                    // 🍔 BEST SELLERS
+                    React.createElement("div", { className: "p-10" },
+                        React.createElement("h2", { className: "text-3xl mb-6" }, "Best Sellers"),
+
+                        React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-6" },
+
+                            ["Whopper", "Chicken Burger", "Veg Burger"].map(item =>
+                                React.createElement(motion.div, {
+                                    className: "bg-gray-900 p-5 rounded",
+                                    whileHover: { scale: 1.05 }
+                                },
+                                    React.createElement("h3", { className: "text-xl" }, item),
+                                    React.createElement("p", null, "₹149"),
+                                    React.createElement("button", { className: "mt-3 bg-yellow-400 text-black px-4 py-2 rounded" }, "Add to Cart")
+                                )
+                            )
+                        )
+                    ),
+
+                    // ⚡ OFFERS
+                    React.createElement("div", { className: "p-10 bg-red-700 text-center" },
+                        React.createElement("h2", { className: "text-3xl" }, "🔥 Limited Offers"),
+                        React.createElement("p", { className: "mt-2" }, "Buy 1 Get 1 Free"),
+
+                        React.createElement(motion.button, {
+                            className: "mt-4 bg-black px-6 py-3 rounded",
+                            animate: { scale: [1, 1.1, 1] },
+                            transition: { repeat: Infinity, duration: 1 }
+                        }, "Grab Deal")
+                    ),
+
+                    // 📍 STORE LOCATOR
+                    React.createElement("div", { className: "p-10 text-center" },
+                        React.createElement("h2", { className: "text-2xl" }, "Find Nearest Store"),
+                        React.createElement("button", { className: "mt-4 bg-red-600 px-6 py-3 rounded" }, "Detect Location")
+                    ),
+
+                    // 📱 APP DOWNLOAD
+                    React.createElement("div", { className: "p-10 bg-gray-800 text-center" },
+                        React.createElement("h2", { className: "text-2xl" }, "Download Our App"),
+                        React.createElement("p", null, "Get exclusive offers"),
+                        React.createElement("div", { className: "mt-4 flex justify-center gap-4" },
+                            React.createElement("button", { className: "bg-green-500 px-4 py-2 rounded" }, "Play Store"),
+                            React.createElement("button", { className: "bg-blue-500 px-4 py-2 rounded" }, "App Store")
+                        )
+                    ),
+
+                    // ⭐ REVIEWS
+                    React.createElement("div", { className: "p-10 text-center" },
+                        React.createElement("h2", { className: "text-2xl" }, "Loved by 1M+ Customers ❤️"),
+                        React.createElement("p", null, "“Best burgers ever!”")
+                    ),
+
+                    // 🛒 STICKY CTA
+                    React.createElement("div", { className: "fixed bottom-0 w-full bg-red-600 p-4 flex justify-between" },
+                        React.createElement("span", null, "Ready to order?"),
+                        React.createElement("button", { className: "bg-yellow-400 text-black px-4 py-2 rounded" }, "Order Now")
+                    )
+
+                )
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+    </script>
+</body>
+
+</html>
